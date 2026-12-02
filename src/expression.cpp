@@ -1,6 +1,5 @@
 #include "expression.h"
 
-#include <cmath>
 #include <iostream>
 
 bool isDigit(char c) {
