@@ -21,7 +21,7 @@ void AnimatorElement::show() {
 	ImGui::Text(
 		"%c = %.4f%s",
 		range.var(),
-		range.variableStore().get(range.var()),
+		range.variableStore().get<real>(range.var()),
 		pausedIndicator.c_str()
 	);
 

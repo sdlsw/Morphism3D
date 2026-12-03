@@ -49,23 +49,6 @@ TokenRegistry makeTokenRegistry() {
 	return r;
 }
 
-void VariableStore::setWithoutNotify(char c, float val) {
-	_vars[c] = val;
-}
-
-void VariableStore::set(char c, float val) {
-	setWithoutNotify(c, val);
-
-	if (_eventRouter != nullptr) {
-		VariableChangedEvent e { c, val };
-		_eventRouter->routeEvent(e);
-	}
-}
-
-float VariableStore::get(char c) {
-	return _vars[c];
-}
-
 std::unique_ptr<Token> TokenRegistry::makeSymbol(const std::string& s) {
 	if (!symbols.contains(s)) {
 		return {};
@@ -290,7 +273,7 @@ ParseNode VarToken::nud(Parser& parser) {
 }
 
 float VarToken::eval(const std::vector<ParseNode>& children) const {
-	return _vars->get(str[0]);
+	return _vars->get<real>(str[0]);
 }
 
 std::string VarToken::toString() {
