@@ -1,5 +1,6 @@
 #include "expression.h"
 
+#include <cctype>
 #include <iostream>
 
 bool isDigit(char c) {
@@ -15,10 +16,6 @@ static g3d::Logger _logger { "expression" };
 namespace g3d {
 namespace expression::detail {
 Logger& logger() { return _logger; }
-}
-
-bool isAlpha(char c) {
-	return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
 TokenRegistry makeTokenRegistry() {
@@ -160,7 +157,7 @@ float Tokenizer::parseFloat() {
 std::string Tokenizer::parseAlphaString() {
 	std::string s;
 
-	while (_position < _expression.size() && isAlpha(_expression[_position])) {
+	while (_position < _expression.size() && std::isalpha(_expression[_position])) {
 		s.push_back(_expression[_position]);
 		_position++;
 	}
@@ -197,7 +194,7 @@ std::unique_ptr<Token> Tokenizer::next() {
 
 	std::string s;
 
-	if (isAlpha(curChar)) {
+	if (std::isalpha(curChar)) {
 		s = parseAlphaString();
 
 		if (s.size() == 1) {

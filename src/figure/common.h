@@ -1,6 +1,6 @@
 #pragma once
 
-#include "expression.h"
+#include "expression/varstore.h"
 
 namespace g3d {
 // Utility class for a constrained variable. Used for both sliders and

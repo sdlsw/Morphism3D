@@ -1,6 +1,5 @@
 #pragma once
 
-#include "expression.h"
 #include "figure/graph_surface.h"
 #include "figure/figure.h"
 #include "ui/common_graph.h"

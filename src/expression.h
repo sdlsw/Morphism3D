@@ -31,8 +31,6 @@ constexpr char LPAREN = '(';
 constexpr char RPAREN = ')';
 constexpr char DEC_POINT = '.';
 
-bool isAlpha(char c);
-
 struct Token;
 
 template<typename... Args>

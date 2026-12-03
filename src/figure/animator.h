@@ -1,6 +1,6 @@
 #pragma once
 
-#include "expression.h"
+#include "expression/varstore.h"
 #include "figure/common.h"
 #include "figure/iface.h"
 #include "temporal.h"
