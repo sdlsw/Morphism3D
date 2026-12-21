@@ -58,4 +58,32 @@ template<>
 cpx& VariableStore::get<cpx>(char c) {
 	return _vars[c];
 }
+
+unsigned int ArrayVariableStore::idx(char c) {
+	if (c >= 'a') {
+		return static_cast<unsigned int>(c - 'a');
+	}
+
+	return static_cast<unsigned int>(c - 'A') + 26;
+}
+
+template<>
+void ArrayVariableStore::set<real>(char c, real val) {
+	setReal(_vars[idx(c)], val);
+}
+
+template<>
+void ArrayVariableStore::set<cpx>(char c, cpx val) {
+	_vars[idx(c)] = val;
+}
+
+template<>
+real& ArrayVariableStore::get<real>(char c) {
+	return getRealRefMutable(_vars[idx(c)]);
+}
+
+template<>
+cpx& ArrayVariableStore::get<cpx>(char c) {
+	return _vars[idx(c)];
+}
 }

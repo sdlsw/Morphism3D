@@ -1,6 +1,6 @@
 #include "ui/window/debug.h"
 
-#include "expression.h"
+#include "expression/all.h"
 
 namespace g3d {
 void DebugWindow::tokenizerTestInput() {

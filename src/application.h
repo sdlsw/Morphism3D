@@ -2,7 +2,7 @@
 
 #include "camera_control.h"
 #include "container.h"
-#include "expression.h"
+#include "expression/varstore.h"
 #include "figure/figure.h"
 #include "function.h"
 #include "primitive.h"

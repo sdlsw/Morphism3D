@@ -1,6 +1,6 @@
 #pragma once
 
-#include "expression.h"
+#include "expression/all.h"
 #include "status.h"
 #include "temporal.h"
 
@@ -15,11 +15,8 @@ template<size_t IN_DIMS, size_t OUT_DIMS>
 class Function {
 private:
 	void handleVariableChanged(const VariableChangedEvent& event) {
-		char s[] { '\0', '\0' };
-		s[0] = event.c;
-
 		for (size_t i = 0; i < OUT_DIMS; i++) {
-			if (_parsedExpressions[i]->hasTokenStr(s)) _updated.set();
+			if (_programs[i]->hasGlobalVar(event.c)) _updated.set();
 		}
 	}
 
@@ -29,40 +26,41 @@ private:
 		std::mem_fn(&Function::handleVariableChanged)
 	};
 
-	TokenRegistry _tokenRegistry;
+	ParserSymbolRegistry _symbolRegistry;
+	VariableLocalMap<real> _localMap;
 	VariableStore* _vars;
 
 	std::array<float, IN_DIMS> _inputVars;
-	std::array<std::unique_ptr<ParseNode>, OUT_DIMS> _parsedExpressions;
+	std::array<std::unique_ptr<INode<real>>, OUT_DIMS> _programs;
 
 	Flag _updated;
 public:
 	Function(VariableStore& vars, std::span<const char, IN_DIMS> inputVars)
-	: _tokenRegistry { makeTokenRegistry() },
-	  _vars { &vars }
+	: _vars { &vars }
 	{
 		_eventHandlers.addToRouter(vars.eventRouter());
 
-		// Use overrideVar to speed up manipulation of the rapidly
+		// Use local variables to speed up manipulation of the rapidly
 		// changing input variables. This also means that the input
 		// variables won't mangle the variable store.
 		for (size_t i = 0; i < IN_DIMS; i++) {
-			_tokenRegistry.overrideVar(inputVars[i], &_inputVars[i]);
+			_localMap.setLocal(inputVars[i], &_inputVars[i]);
 		}
 
-		// Initialize expressions to dummy values that always evaluate
+		// Initialize programs to dummies that always evaluate
 		// to zero, so that the unique_ptrs are never null.
-		for (auto& expression : _parsedExpressions) {
-			expression.reset(new ParseNode(emptyExpression()));
+		for (auto& program : _programs) {
+			program = zeroProgram<real>();
 		}
 	}
 
 	Function(Function&& other)
 	: _eventHandlers { std::move(other._eventHandlers) },
-	  _tokenRegistry { std::move(other._tokenRegistry) },
+	  _symbolRegistry { std::move(other._symbolRegistry) },
+	  _localMap { std::move(other._localMap) },
 	  _vars { other._vars },
 	  _inputVars { std::move(other._inputVars) },
-	  _parsedExpressions { std::move(other._parsedExpressions) }
+	  _programs { std::move(other._programs) }
 	{
 		_eventHandlers.updateThis(this);
 	}
@@ -77,21 +75,23 @@ public:
 
 		std::array<float, OUT_DIMS> out;
 		for (size_t j = 0; j < OUT_DIMS; j++) {
-			out[j] = _parsedExpressions[j]->eval();
+			out[j] = _programs[j]->eval();
 		}
 
 		return out;
 	}
 
 	void updateExpression(size_t n, const std::string& expression) {
-		Parser p { _tokenRegistry, *_vars, expression };
-
 		auto& logger = function::detail::logger();
 
 		logger.info("Updating expression #{} to \"{}\"...", n, expression);
 
 		try {
-			_parsedExpressions[n].reset(new ParseNode(p.parse()));
+			_programs[n] = compileExpression(
+				*_vars,
+				_localMap,
+				expression
+			);
 			_updated.set();
 
 			logger.info("Success.");
