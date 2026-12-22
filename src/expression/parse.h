@@ -324,7 +324,7 @@ public:
 class Parser {
 private:
 	const ParserSymbolRegistry* _symbolRegistry;
-	Tokenizer2 _tokenizer;
+	Tokenizer _tokenizer;
 
 	Token _cur;
 	Token _prev;

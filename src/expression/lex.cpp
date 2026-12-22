@@ -12,26 +12,26 @@ static unsigned int toDigit(char c) {
 }
 
 namespace g3d {
-bool Tokenizer2::atEnd() const {
+bool Tokenizer::atEnd() const {
 	return _position >= _expression.size();
 }
 
-char Tokenizer2::peek() const {
+char Tokenizer::peek() const {
 	return _expression[_position];
 }
 
-void Tokenizer2::advance() {
+void Tokenizer::advance() {
 	_position++;
 }
 
-char Tokenizer2::nextChar() {
+char Tokenizer::nextChar() {
 	char c = peek();
 	advance();
 	return c;
 }
 
-ParseIntResult2 Tokenizer2::parseInt() {
-	ParseIntResult2 result;
+ParseIntResult Tokenizer::parseInt() {
+	ParseIntResult result;
 	while (!atEnd() && std::isdigit(peek())) {
 		result.val *= 10;
 		result.val += toDigit(nextChar());
@@ -40,7 +40,7 @@ ParseIntResult2 Tokenizer2::parseInt() {
 	return result;
 }
 
-float Tokenizer2::parseFloat() {
+float Tokenizer::parseFloat() {
 	// We expect to be on an int already, so parse it
 	float whole = static_cast<float>(parseInt().val);
 
@@ -65,7 +65,7 @@ float Tokenizer2::parseFloat() {
 	return whole + frac;
 }
 
-LiteralToken Tokenizer2::parseLiteral() {
+LiteralToken Tokenizer::parseLiteral() {
 	char c = peek();
 	// obvious weird value just in case the value isn't initialized somehow
 	float value = 0.123412341234;
@@ -87,7 +87,7 @@ LiteralToken Tokenizer2::parseLiteral() {
 	return { value, type };
 }
 
-std::string Tokenizer2::parseAlphaString() {
+std::string Tokenizer::parseAlphaString() {
 	std::string s;
 	while (!atEnd() && std::isalpha(peek())) {
 		s.push_back(nextChar());
@@ -95,7 +95,7 @@ std::string Tokenizer2::parseAlphaString() {
 	return s;
 }
 
-Token Tokenizer2::nextToken() {
+Token Tokenizer::nextToken() {
 	// skip whitespace
 	while (!atEnd() && peek() == ' ') advance();
 
@@ -146,7 +146,7 @@ std::string stringFromToken(const Token& t) {
 }
 
 void tokenizerTest(const std::string& expression) {
-	Tokenizer2 t { expression };
+	Tokenizer t { expression };
 
 	std::cout << "Lexer test: " << expression << std::endl;
 	try {

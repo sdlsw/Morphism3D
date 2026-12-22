@@ -28,12 +28,12 @@ struct VariableToken {
 
 using Token = std::variant<EndToken, LiteralToken, SymbolToken, VariableToken>;
 
-struct ParseIntResult2 {
+struct ParseIntResult {
 	unsigned int val = 0;
 	unsigned int digits = 0;
 };
 
-class Tokenizer2 {
+class Tokenizer {
 private:
 	std::string _expression;
 	size_t _position = 0;
@@ -42,7 +42,7 @@ private:
 public:
 	bool parseImaginary;
 
-	Tokenizer2(
+	Tokenizer(
 		const std::string& expression,
 		bool parseImaginary = false
 	)
@@ -56,7 +56,7 @@ public:
 	void advance();
 	char nextChar();
 
-	ParseIntResult2 parseInt();
+	ParseIntResult parseInt();
 	float parseFloat();
 	LiteralToken parseLiteral();
 
