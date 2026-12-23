@@ -56,6 +56,11 @@ public:
 // only by some ID number/suffix.
 struct DiscriminatedStringMap : public CachedStringFunction<std::string> {
 public:
+	DiscriminatedStringMap()
+	: CachedStringFunction<std::string>([](const std::string& key) {
+		return key;
+	}) {}
+
 	DiscriminatedStringMap(const std::string& suffix)
 	: CachedStringFunction<std::string>([suffix](const std::string& key) {
 		return std::format("{}{}", key, suffix);
