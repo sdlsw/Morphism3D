@@ -107,6 +107,7 @@ public:
 			_range,
 			_debugSettings
 		);
+		_ui.addWindow<VariableStoreWindow>(_variableStore);
 		_ui.addWindow<StatsWindow>(_perfTimers, _window);
 		_ui.addWindow<DebugWindow>(_debugSettings);
 		_ui.addWindow<AboutWindow>();

@@ -7,3 +7,4 @@
 #include "ui/window/range.h"
 #include "ui/window/render.h"
 #include "ui/window/stats.h"
+#include "ui/window/varstore.h"
