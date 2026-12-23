@@ -230,11 +230,13 @@ public:
 		if constexpr (std::is_same_v<N, real>) {
 			return std::make_unique<LiteralINode<N>>(n.token.value);
 		} else {
+			cpx literal;
 			if (n.token.type == LiteralType::real) {
-				return { n.token.value, 0.0f };
+				literal = { n.token.value, 0.0f };
 			} else {
-				return { 0.0f, n.token.value };
+				literal = { 0.0f, n.token.value };
 			}
+			return std::make_unique<LiteralINode<N>>(literal);
 		}
 	}
 

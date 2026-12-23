@@ -73,5 +73,5 @@ struct FormattingTokenVisitor {
 
 std::string stringFromToken(const Token& t);
 
-void tokenizerTest(const std::string& expression);
+void tokenizerTest(const std::string& expression, bool parseImaginary=false);
 }

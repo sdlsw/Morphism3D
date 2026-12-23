@@ -145,8 +145,8 @@ std::string stringFromToken(const Token& t) {
 	return std::visit(FormattingTokenVisitor(), t);
 }
 
-void tokenizerTest(const std::string& expression) {
-	Tokenizer t { expression };
+void tokenizerTest(const std::string& expression, bool parseImaginary) {
+	Tokenizer t { expression, parseImaginary };
 
 	std::cout << "Lexer test: " << expression << std::endl;
 	try {
