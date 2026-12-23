@@ -34,6 +34,9 @@ public:
 	void setWithoutNotify(char c, T val);
 
 	template<number T>
+	void notify(char c, const T& val);
+
+	template<number T>
 	void set(char c, T val);
 
 	template<number T>
@@ -45,22 +48,31 @@ public:
 	VariableStore(EventRouter& eventRouter) : _eventRouter { &eventRouter } {}
 };
 
-class ArrayVariableStore {
+unsigned int variableIndex(char c);
+
+template<typename T>
+class VariableIndexedArray {
 private:
-	std::array<cpx, 52> _vars;
-
+	std::array<T, 52> _items;
 public:
-	static unsigned int idx(char c);
-
-	template<number T>
-	void set(char c, T val);
-
-	template<number T>
-	T& get(char c);
-
-	ArrayVariableStore() {
-		std::fill(_vars.begin(), _vars.end(), 0);
+	T& operator[](char c) {
+		return _items[variableIndex(c)];
 	}
+
+	const T& operator[](char c) const {
+		return _items[variableIndex(c)];
+	}
+
+	void fill(const T& x) {
+		std::fill(_items.begin(), _items.end(), x);
+	}
+
+	auto begin() { return _items.begin(); }
+	auto begin() const { return _items.begin(); }
+	auto end() { return _items.end(); }
+	auto end() const { return _items.end(); }
+
+	size_t size() const { return _items.size(); }
 };
 
 template<number N>
